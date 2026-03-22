@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Temperature Converter</h1>
+      <input
+        type="text"
+        id="celsius-temp"
+        placeholder="Celsius"
+        oninput="document.getElementById('fahrenheit-temp').value = ''"
+      />
+      <input
+        type="text"
+        id="fahrenheit-temp"
+        placeholder="Fahrenheit"
+        oninput="document.getElementById('celsius-temp').value = ''"
+      />
+      <p id="result"></p>
+      <button onclick="convertTemperature()">Convert</button>
+    </div>
+  </body>
+</html>
+<script>
+  const celsiusInput = document.getElementById("celsius-temp");
+  const fahrenheitInput = document.getElementById("fahrenheit-temp");
+  const result = document.getElementById("result");
+
+  function convertTemperature() {
+    let celsius = celsiusInput.value.trim();
+    let fahrenheit = fahrenheitInput.value.trim();
+    result.style.color = "red";
+    result.textContent = "";
+
+    if (!celsius && !fahrenheit) {
+      result.textContent = "Error: Please enter a temperature to convert.";
+    }
+
+    let input = celsius || fahrenheit;
+    let num = parseFloat(input);
+
+    if (isNaN(num)) {
+      result.textContent = `Error: Please enter a valid number in the ${celsius ? "Celsius" : "Fahrenheit"} field.`;
+    }
+
+    if (celsius) {
+      fahrenheitInput.value = ((num * 9) / 5 + 32).toFixed(2) + "°F";
+    } else {
+      celsiusInput.value = (((num - 32) * 5) / 9).toFixed(2) + "°C";
+    }
+  }
+</script>
